@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>南通亿泽汽车配件 · 模塑一体化专家</title>
+  <meta name="description" content="南通亿泽汽车配件有限公司 — 专业模具开发及注塑生产配套服务商，提供手板打样、DFM分析、精密开模、注塑成型、成品装配一站式服务。" />
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A1628;
+      --blue:   #0E3A6E;
+      --accent: #1E7FD8;
+      --cyan:   #00C2E0;
+      --gold:   #F0A500;
+      --white:  #FFFFFF;
+      --gray:   #A0AEC0;
+      --card:   #0F2040;
+      --border: rgba(0,194,224,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      max-width: 480px;
+      margin: 0 auto;
+      overflow-x: hidden;
+      padding-bottom: 70px;
+    }
+
+    /* ========== BOTTOM NAV ========== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(10,22,40,0.97);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 0 10px;
+      cursor: pointer;
+      transition: color 0.2s;
+      color: var(--gray);
+      font-size: 10px;
+      gap: 3px;
+      text-decoration: none;
+    }
+    .nav-item.active, .nav-item:hover { color: var(--cyan); }
+    .nav-item svg { width: 20px; height: 20px; }
+
+    /* ========== SECTIONS ========== */
+    section { display: none; padding: 0 0 24px; }
+    section.active { display: block; }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 60px 24px 40px;
+      background: linear-gradient(160deg, #0A1628 0%, #0E3A6E 55%, #0A1628 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(30,127,216,0.18) 0%, transparent 70%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,194,224,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,224,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,194,224,0.12);
+      border: 1px solid rgba(0,194,224,0.35);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(1.4); }
+    }
+    .hero-logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      position: relative; z-index: 1;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--white), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-en {
+      font-size: 11px; color: var(--gray); letter-spacing: 2px;
+      position: relative; z-index: 1; margin-bottom: 28px;
+    }
+    .hero-slogan {
+      font-size: 22px; font-weight: 700; line-height: 1.4;
+      position: relative; z-index: 1;
+      margin-bottom: 12px;
+    }
+    .hero-slogan em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+    .hero-sub {
+      font-size: 13px; color: var(--gray); line-height: 1.7;
+      position: relative; z-index: 1; margin-bottom: 36px;
+      max-width: 320px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      color: var(--white);
+      font-size: 15px; font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 40px;
+      text-decoration: none;
+      position: relative; z-index: 1;
+      box-shadow: 0 4px 24px rgba(0,194,224,0.3);
+      margin-bottom: 44px;
+    }
+    .hero-stats {
+      display: flex; gap: 0;
+      position: relative; z-index: 1;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .stat-item {
+      flex: 1;
+      padding: 14px 8px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 22px; font-weight: 800;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    .stat-num span { font-size: 13px; font-weight: 500; }
+    .stat-label { font-size: 10px; color: var(--gray); margin-top: 4px; }
+    .hero-products {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; width: 100%;
+      position: relative; z-index: 1;
+      margin-top: 36px;
+    }
+    .hero-prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      text-align: left;
+    }
+    .hero-prod-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .prod-icon { font-size: 28px; margin-bottom: 10px; }
+    .prod-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .prod-desc { font-size: 10px; color: var(--gray); line-height: 1.5; }
+
+    /* ========== SECTION HEADER ========== */
+    .sec-header {
+      padding: 36px 24px 0;
+      margin-bottom: 24px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 10px; color: var(--cyan); letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: 22px; font-weight: 800; line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .sec-line {
+      width: 36px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      border-radius: 2px;
+    }
+    .sec-desc {
+      font-size: 13px; color: var(--gray); line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    /* ========== CAPABILITIES ========== */
+    .process-flow {
+      padding: 0 24px;
+    }
+    .process-step {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .process-step::after {
+      content: '';
+      position: absolute;
+      left: 19px; top: 44px;
+      width: 2px; height: calc(100% + 4px);
+      background: linear-gradient(180deg, var(--cyan), transparent);
+    }
+    .process-step:last-child::after { display: none; }
+    .step-num {
+      min-width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .step-body {}
+    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .step-desc { font-size: 12px; color: var(--gray); line-height: 1.65; }
+    .step-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .tag {
+      font-size: 10px;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .capability-cards {
+      padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 28px;
+    }
+    .cap-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+    .cap-icon { font-size: 26px; margin-bottom: 10px; }
+    .cap-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .cap-detail { font-size: 11px; color: var(--gray); line-height: 1.6; }
+    .cap-highlight { color: var(--gold); font-weight: 700; }
+
+    /* ========== PRODUCTS ========== */
+    .product-cards { padding: 0 24px; }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+    }
+    .product-cat {
+      font-size: 10px; color: var(--cyan); letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .product-name { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+    .product-desc { font-size: 12px; color: var(--gray); line-height: 1.7; margin-bottom: 14px; }
+    .product-specs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .spec-tag {
+      background: rgba(30,127,216,0.15);
+      border: 1px solid rgba(30,127,216,0.3);
+      color: #7DC4FF;
+      font-size: 10px; padding: 3px 10px; border-radius: 12px;
+    }
+    .product-icon {
+      position: absolute; right: 20px; top: 18px;
+      font-size: 40px; opacity: 0.12;
+    }
+
+    /* ========== STRENGTH ========== */
+    .strength-metrics {
+      padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .metric-num {
+      font-size: 28px; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .metric-num sup { font-size: 14px; }
+    .metric-label { font-size: 11px; color: var(--gray); margin-top: 6px; }
+    .equipment-section { padding: 0 24px; margin-top: 28px; }
+    .equip-title {
+      font-size: 14px; font-weight: 700;
+      color: var(--cyan); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .equip-title::before {
+      content: '';
+      width: 3px; height: 16px;
+      background: var(--cyan); border-radius: 2px;
+      display: inline-block;
+    }
+    .equip-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .equip-item {
+      background: rgba(15,32,64,0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .equip-name { font-size: 12px; font-weight: 600; }
+    .equip-count { font-size: 18px; font-weight: 800; color: var(--gold); }
+    .equip-unit { font-size: 11px; color: var(--gray); }
+    .cert-section { padding: 0 24px; margin-top: 28px; }
+    .cert-row {
+      display: flex; gap: 10px;
+    }
+    .cert-badge {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(14,58,110,0.6), rgba(30,127,216,0.2));
+      border: 1px solid rgba(30,127,216,0.35);
+      border-radius: 12px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .cert-name { font-size: 13px; font-weight: 800; color: var(--cyan); margin-bottom: 4px; }
+    .cert-desc { font-size: 10px; color: var(--gray); }
+    .qc-section { padding: 0 24px; margin-top: 24px; }
+    .qc-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .qc-items {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-top: 12px;
+    }
+    .qc-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px;
+    }
+    .qc-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); flex-shrink: 0;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-section { padding: 0 24px; }
+    .contact-hero {
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(0,194,224,0.2), transparent 60%);
+    }
+    .contact-hero h3 {
+      font-size: 20px; font-weight: 800;
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+    .contact-hero p {
+      font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+    .contact-cards { display: flex; flex-direction: column; gap: 12px; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: var(--gray); margin-bottom: 4px; }
+    .contact-value { font-size: 14px; font-weight: 700; }
+    .contact-cta-btn {
+      display: block;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      color: var(--white);
+      text-align: center;
+      font-size: 16px; font-weight: 800;
+      padding: 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      margin-top: 24px;
+      box-shadow: 0 4px 24px rgba(0,194,224,0.25);
+    }
+    .advantage-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px; margin-top: 24px; margin-bottom: 28px;
+    }
+    .adv-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .adv-icon { font-size: 22px; margin-bottom: 6px; }
+    .adv-text { font-size: 10px; color: var(--gray); line-height: 1.5; }
+
+    /* ========== FOOTER ========== */
+    .page-footer {
+      text-align: center;
+      padding: 20px 24px 10px;
+      font-size: 10px;
+      color: rgba(160,174,192,0.5);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: HOME ===================== -->
+<section id="page-home" class="active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-badge">模塑一体化 · 源头工厂</div>
+    <div class="hero-logo">南通亿泽</div>
+    <div class="hero-en">NANTONG YIZE AUTO PARTS CO., LTD</div>
+    <h1 class="hero-slogan">精度定义价值<br>从<em>模具</em>到<em>成品</em>，一步到位</h1>
+    <p class="hero-sub">专业模具开发及注塑生产配套服务商 · ±0.005mm加工精度 · ISO9001 / IATF16949双认证</p>
+    <a class="hero-cta" onclick="switchPage('page-contact')">立即咨询 · 获取方案</a>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">120<span>套</span></div>
+        <div class="stat-label">年度模具产能</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15<span>台</span></div>
+        <div class="stat-label">高端加工设备</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>万+</span></div>
+        <div class="stat-label">模具寿命(模次)</div>
+      </div>
+    </div>
+    <div class="hero-products">
+      <div class="hero-prod-card" onclick="switchPage('page-products')">
+        <div class="prod-icon">🚗</div>
+        <div class="prod-name">汽车配件</div>
+        <div class="prod-desc">车规级 · 低VOC · 抗UV</div>
+      </div>
+      <div class="hero-prod-card" onclick="switchPage('page-products')">
+        <div class="prod-icon">💄</div>
+        <div class="prod-name">化妆品包材</div>
+        <div class="prod-desc">光学级外观 · 高端工艺</div>
+      </div>
+      <div class="hero-prod-card" onclick="switchPage('page-products')">
+        <div class="prod-icon">⚡</div>
+        <div class="prod-name">精密连接端子</div>
+        <div class="prod-desc">新能源 · 耐高压阻燃</div>
+      </div>
+      <div class="hero-prod-card" onclick="switchPage('page-products')">
+        <div class="prod-icon">💡</div>
+        <div class="prod-name">灯具光学配件</div>
+        <div class="prod-desc">PC灯罩 · 精密透镜</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">南通亿泽汽车配件有限公司 © 2024</div>
+</section>
+
+<!-- ===================== PAGE 2: CAPABILITIES ===================== -->
+<section id="page-caps">
+  <div class="sec-header">
+    <div class="sec-tag">Core Capabilities</div>
+    <div class="sec-title">一站式模塑<br>协同制造体系</div>
+    <div class="sec-line"></div>
+    <p class="sec-desc">从需求沟通到产品交付，全流程自主管控。零中间商，研发、模具、注塑三位一体，显著缩短项目交期，降低沟通损耗。</p>
+  </div>
+
+  <div class="process-flow">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">手板打样验证</div>
+        <div class="step-desc">依据设计图纸快速制作样件原型，验证结构合理性、功能可行性与外观尺寸，有效规避开模风险，大幅节省前期成本。</div>
+        <div class="step-tags">
+          <span class="tag">快速原型</span>
+          <span class="tag">结构验证</span>
+          <span class="tag">风险前置</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">模流分析 · DFM报告</div>
+        <div class="step-desc">开模前运用CAE模流分析软件仿真注塑过程，出具专业DFM（Design for Manufacturability）报告，优化浇口位置、壁厚均匀性及冷却系统，确保一次试模成功率。</div>
+        <div class="step-tags">
+          <span class="tag">CAE仿真</span>
+          <span class="tag">DFM优化</span>
+          <span class="tag">一次试模</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">精密模具制造</div>
+        <div class="step-desc">15台高端模具加工设备全线协同。CNC高速铣削、EDM放电加工复杂型腔，加工精度稳定控制在 <strong style="color:var(--gold)">±0.005mm</strong>，模具寿命保证 <strong style="color:var(--gold)">50万~100万模次</strong>。</div>
+        <div class="step-tags">
+          <span class="tag">高速CNC</span>
+          <span class="tag">EDM火花机</span>
+          <span class="tag">精密雕刻机</span>
+          <span class="tag">磨床 · 铣床</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">精密注塑成型</div>
+        <div class="step-desc">6台伊之密、泰瑞、博创品牌注塑机（100T~200T），配备全自动机械手，无尘车间环境管控。专注特种工程塑料加工，覆盖 PEEK、PPS、PEI、PA66+GF 等高性能材料。</div>
+        <div class="step-tags">
+          <span class="tag">PEEK</span>
+          <span class="tag">PPS</span>
+          <span class="tag">PEI</span>
+          <span class="tag">PA66+GF</span>
+          <span class="tag">无尘车间</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">成品装配 · 二次加工</div>
+        <div class="step-desc">对注塑零件进行全套后处理与组装，可交付可用产品。二次加工能力覆盖：丝印、移印、镭雕打标、超声波焊接，满足客户多元化交付标准。</div>
+        <div class="step-tags">
+          <span class="tag">丝印 · 移印</span>
+          <span class="tag">镭雕打标</span>
+          <span class="tag">超声波焊接</span>
+          <span class="tag">整件装配</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="capability-cards">
+    <div class="cap-card">
+      <div class="cap-icon">📐</div>
+      <div class="cap-title">加工精度</div>
+      <div class="cap-detail">稳定控制 <span class="cap-highlight">±0.005mm</span>，满足精密模具核心件超高精度要求</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🔄</div>
+      <div class="cap-title">模具寿命</div>
+      <div class="cap-detail">保证 <span class="cap-highlight">50~100万</span> 模次以上，降低量产周期成本</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🏭</div>
+      <div class="cap-title">注塑吨位</div>
+      <div class="cap-detail">合模力覆盖 <span class="cap-highlight">100T~200T</span>，适配多规格产品需求</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🤖</div>
+      <div class="cap-title">智能制造</div>
+      <div class="cap-detail">全自动机械手 + <span class="cap-highlight">无尘车间</span>，品质稳定一致</div>
+    </div>
+  </div>
+  <div class="page-footer">南通亿泽汽车配件有限公司 © 2024</div>
+</section>
+
+<!-- ===================== PAGE 3: PRODUCTS ===================== -->
+<section id="page-products">
+  <div class="sec-header">
+    <div class="sec-tag">Product Showcase</div>
+    <div class="sec-title">四大核心<br>产品矩阵</div>
+    <div class="sec-line"></div>
+    <p class="sec-desc">深耕精密注塑细分赛道，工艺积累跨越多个高端应用领域，为采购方提供稳定可靠的源头制造能力。</p>
+  </div>
+
+  <div class="product-cards">
+
+    <div class="product-card">
+      <div class="product-icon">🚗</div>
+      <div class="product-cat">Automotive Parts</div>
+      <div class="product-name">汽车配件类</div>
+      <div class="product-desc">
+        专注汽车中控面板、内饰功能件、精密杯托等高精度内外饰零件的模具开发与注塑生产。选材严格遵循车规级标准，重点覆盖高耐候性（Weathering Resistance）、低VOC挥发管控及优异的抗紫外线（UV Resistance）性能要求，满足主机厂及一级供应商的苛刻认证标准。
+      </div>
+      <div class="product-specs">
+        <span class="spec-tag">车规级材料</span>
+        <span class="spec-tag">低VOC管控</span>
+        <span class="spec-tag">抗UV · 高耐候</span>
+        <span class="spec-tag">IATF16949</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">💄</div>
+      <div class="product-cat">Cosmetic Packaging</div>
+      <div class="product-name">高端化妆品包材</div>
+      <div class="product-desc">
+        涵盖厚壁亚克力膏霜瓶、精油滴管套件、复杂结构泵头等多品类精密包材的模具设计与量产制造。外观品质达到光学级无瑕标准，表面无熔接痕、无缩水、无流痕。支持高端电镀（Electroplating）、烫金（Hot Stamping）等多种表面装饰工艺，助力品牌塑造高端质感。
+      </div>
+      <div class="product-specs">
+        <span class="spec-tag">光学级外观</span>
+        <span class="spec-tag">厚壁工艺</span>
+        <span class="spec-tag">电镀 · 烫金</span>
+        <span class="spec-tag">泵头 · 滴管</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">⚡</div>
+      <div class="product-cat">Precision Connectors</div>
+      <div class="product-name">精密连接端子类</div>
+      <div class="product-desc">
+        面向新能源汽车高压线束壳体、航空插头、精密电子连接器等高端应用场景的注塑解决方案。产品具备极高的尺寸一致性与尺寸稳定性，采用高性能工程塑料（PPS、PEI等）成型，满足严苛的耐电压等级、UL94 V-0阻燃认证及工作温度区间要求，通过严格的气密性与插拔力测试。
+      </div>
+      <div class="product-specs">
+        <span class="spec-tag">新能源高压线束</span>
+        <span class="spec-tag">UL94 V-0 阻燃</span>
+        <span class="spec-tag">高尺寸稳定性</span>
+        <span class="spec-tag">航空航天级</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">💡</div>
+      <div class="product-cat">Lighting & Optics</div>
+      <div class="product-name">灯具及光学配件</div>
+      <div class="product-desc">
+        专注LED灯管配件、光扩散PC灯罩及精密微结构光学透镜的精密注塑制造。凭借对PC（聚碳酸酯）等光学级材料的深厚加工经验，产品透光率与雾度控制行业领先。微结构透镜的成型精度直接决定配光曲线精度，满足高端照明设计师对光型（Beam Pattern）的精确控制需求。
+      </div>
+      <div class="product-specs">
+        <span class="spec-tag">光学PC材料</span>
+        <span class="spec-tag">高透光率</span>
+        <span class="spec-tag">微结构透镜</span>
+        <span class="spec-tag">精密配光</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">南通亿泽汽车配件有限公司 © 2024</div>
+</section>
+
+<!-- ===================== PAGE 4: STRENGTH ===================== -->
+<section id="page-strength">
+  <div class="sec-header">
+    <div class="sec-tag">Factory Strength</div>
+    <div class="sec-title">硬核实力<br>数字为证</div>
+    <div class="sec-line"></div>
+    <p class="sec-desc">成立于2018年，深耕精密模具与注塑领域，以数据与认证说话，是您值得信赖的源头制造伙伴。</p>
+  </div>
+
+  <div class="strength-metrics">
+    <div class="metric-card">
+      <div class="metric-num">1500<sup>㎡</sup></div>
+      <div class="metric-label">标准化厂房面积</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">28<sup>人</sup></div>
+      <div class="metric-label">专业精干团队</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">12<sup>人</sup></div>
+      <div class="metric-label">科研技术骨干</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">43<sup>%</sup></div>
+      <div class="metric-label">技术人员占比</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">120<sup>套</sup></div>
+      <div class="metric-label">年度模具产能</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">6<sup>年+</sup></div>
+      <div class="metric-label">行业深耕经验</div>
+    </div>
+  </div>
+
+  <div class="equipment-section">
+    <div class="equip-title">精密模具加工设备矩阵</div>
+    <div class="equip-grid">
+      <div class="equip-item">
+        <div class="equip-name">CNC加工中心</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">高速CNC加工中心</div>
+        <div><span class="equip-count">1</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">精密雕刻机</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">EDM 火花机</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">铣床</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">磨床</div>
+        <div><span class="equip-count">1</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">数控车床</div>
+        <div><span class="equip-count">3</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">摇臂钻</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="equipment-section" style="margin-top:20px;">
+    <div class="equip-title">注塑生产线配置</div>
+    <div class="equip-grid">
+      <div class="equip-item">
+        <div class="equip-name">伊之密 200T</div>
+        <div><span class="equip-count">1</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">泰瑞 160T</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">博创 150T</div>
+        <div><span class="equip-count">1</span> <span class="equip-unit">台</span></div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-name">泰瑞 100T</div>
+        <div><span class="equip-count">2</span> <span class="equip-unit">台</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-section">
+    <div class="equip-title">质量体系认证</div>
+    <div class="cert-row">
+      <div class="cert-badge">
+        <div class="cert-name">ISO 9001</div>
+        <div class="cert-desc">质量管理体系认证</div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-name">IATF 16949</div>
+        <div class="cert-desc">汽车行业质量管理</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc-section">
+    <div class="equip-title">品控检测设备</div>
+    <div class="qc-row">
+      <div class="qc-items">
+        <div class="qc-item"><span class="qc-dot"></span>三坐标测量仪 CMM</div>
+        <div class="qc-item"><span class="qc-dot"></span>二次元影像仪</div>
+        <div class="qc-item"><span class="qc-dot"></span>外观全检工站</div>
+        <div class="qc-item"><span class="qc-dot"></span>首件检验规范</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">南通亿泽汽车配件有限公司 © 2024</div>
+</section>
+
+<!-- ===================== PAGE 5: CONTACT ===================== -->
+<section id="page-contact">
+  <div class="sec-header">
+    <div class="sec-tag">Partnership</div>
+    <div class="sec-title">携手合作<br>共赢未来</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-hero">
+      <h3>您的项目，我们全程护航</h3>
+      <p>无论是新品开发、模具转厂，还是量产配套——<br>支持小批量定制打样，项目对接48小时内响应，专属工程师一对一服务全程跟进。</p>
+    </div>
+
+    <div class="advantage-row">
+      <div class="adv-item">
+        <div class="adv-icon">⚡</div>
+        <div class="adv-text">48h<br>快速响应</div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-icon">🔬</div>
+        <div class="adv-text">小批量<br>定制打样</div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-icon">🛡️</div>
+        <div class="adv-text">全程品质<br>管控保障</div>
+      </div>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">业务洽谈热线</div>
+          <div class="contact-value">18260508906</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">工厂地址</div>
+          <div class="contact-value" style="font-size:13px;">南通市通州湾乐海大道168号51号楼</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🏭</div>
+        <div>
+          <div class="contact-label">所在区域</div>
+          <div class="contact-value">南通市通州湾示范开发区</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="contact-cta-btn" href="tel:18260508906">
+      📞 立即拨打 · 获取专属报价
+    </a>
+  </div>
+  <div class="page-footer">南通亿泽汽车配件有限公司 © 2024<br>专业模具开发及注塑生产配套服务商</div>
+</section>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<nav class="bottom-nav">
+  <a class="nav-item active" id="nav-home" onclick="switchPage('page-home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    首页
+  </a>
+  <a class="nav-item" id="nav-caps" onclick="switchPage('page-caps')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+    </svg>
+    核心工艺
+  </a>
+  <a class="nav-item" id="nav-products" onclick="switchPage('page-products')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="7" height="7"/><rect x="15" y="3" width="7" height="7"/><rect x="2" y="14" width="7" height="7"/><rect x="15" y="14" width="7" height="7"/>
+    </svg>
+    产品展厅
+  </a>
+  <a class="nav-item" id="nav-strength" onclick="switchPage('page-strength')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+    </svg>
+    实力见证
+  </a>
+  <a class="nav-item" id="nav-contact" onclick="switchPage('page-contact')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.12.96.36 1.9.71 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.71A2 2 0 0122 16.92z"/>
+    </svg>
+    联系我们
+  </a>
+</nav>
+
+<script>
+  const pages = ['page-home','page-caps','page-products','page-strength','page-contact'];
+  const navIds = ['nav-home','nav-caps','nav-products','nav-strength','nav-contact'];
+
+  function switchPage(pageId) {
+    pages.forEach(p => document.getElementById(p).classList.remove('active'));
+    navIds.forEach(n => document.getElementById(n).classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    const idx = pages.indexOf(pageId);
+    if (idx >= 0) document.getElementById(navIds[idx]).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
