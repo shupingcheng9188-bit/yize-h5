@@ -307,6 +307,11 @@
         /* Section 3: PRODUCTS */
         .product-card {
             margin-bottom: 24px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:active {
+            transform: scale(0.98);
         }
 
         .product-img {
@@ -345,6 +350,120 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
+        }
+
+        .card-arrow {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--cyan);
+            gap: 4px;
+        }
+
+        /* Product Detail Pages */
+        .detail-hero {
+            position: relative;
+            margin: -20px -20px 20px;
+            height: 260px;
+            overflow: hidden;
+        }
+        .detail-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fff;
+        }
+        .detail-hero-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(10,22,40,0.95));
+            padding: 30px 20px 16px;
+        }
+        .detail-cat {
+            display: inline-block;
+            background: var(--cyan);
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        .detail-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 13px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            padding: 8px 0;
+        }
+        .back-btn svg {
+            width: 18px; height: 18px;
+            fill: var(--gray);
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .spec-table tr {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .spec-table td {
+            padding: 9px 4px;
+            vertical-align: top;
+        }
+        .spec-table td:first-child {
+            color: var(--gray);
+            width: 38%;
+        }
+        .spec-table td:last-child {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .scene-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .scene-item {
+            background: rgba(0,194,224,0.06);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+        .scene-item .si-icon { font-size: 18px; margin-bottom: 4px; display: block; }
+        .scene-item .si-name { font-weight: bold; color: var(--white); margin-bottom: 2px; }
+        .scene-item .si-desc { color: var(--gray); font-size: 11px; }
+
+        .highlight-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .highlight-pill {
+            background: rgba(0,194,224,0.12);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
         }
 
         .tag-pill {
@@ -728,25 +847,25 @@
                 </div>
 
                 <div class="quick-grid">
-                    <div class="quick-card" onclick="switchPage('page-products')">
+                    <div class="quick-card" onclick="switchPage('page-detail-auto')" style="cursor:pointer;">
                         <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
                         <span class="name">汽车配件</span>
-                        <span class="tag">车规级标准</span>
+                        <span class="tag">车规级标准 →</span>
                     </div>
-                    <div class="quick-card" onclick="switchPage('page-products')">
+                    <div class="quick-card" onclick="switchPage('page-detail-cosm')" style="cursor:pointer;">
                         <svg viewBox="0 0 24 24"><path d="M19,2H5C3.9,2,3,2.9,3,4v16c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V4C21,2.9,20.1,2,19,2z M17,20H7v-2h10V20z M17,16H7v-2h10V16z M17,12H7V4h10V12z"/></svg>
                         <span class="name">化妆品包材</span>
-                        <span class="tag">光学级外观</span>
+                        <span class="tag">光学级外观 →</span>
                     </div>
-                    <div class="quick-card" onclick="switchPage('page-products')">
+                    <div class="quick-card" onclick="switchPage('page-detail-conn')" style="cursor:pointer;">
                         <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
                         <span class="name">精密连接端子</span>
-                        <span class="tag">高尺寸稳定性</span>
+                        <span class="tag">高尺寸稳定 →</span>
                     </div>
-                    <div class="quick-card" onclick="switchPage('page-products')">
+                    <div class="quick-card" onclick="switchPage('page-detail-light')" style="cursor:pointer;">
                         <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1zM9 19h6v2H9z"/></svg>
                         <span class="name">灯具光学配件</span>
-                        <span class="tag">高透光率PC</span>
+                        <span class="tag">高透光率PC →</span>
                     </div>
                 </div>
             </div>
@@ -797,7 +916,7 @@
         <section id="page-products">
             <h2 class="section-title">四大核心产品矩阵</h2>
             
-            <div class="card product-card">
+            <div class="card product-card" onclick="switchPage('page-detail-auto')">
                 <img src="https://sc02.alicdn.com/kf/A49fde94374b14cc6bbb00e92e3a69a482.png" class="product-img">
                 <span class="cat-tag">汽车配件</span>
                 <div class="prod-name">汽车中控与内饰件</div>
@@ -805,9 +924,10 @@
                 <div class="tag-row">
                     <span class="tag-pill">IATF16949</span><span class="tag-pill">低VOC</span><span class="tag-pill">高耐候</span><span class="tag-pill">抗UV</span>
                 </div>
+                <div class="card-arrow">查看详情 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
             </div>
 
-            <div class="card product-card">
+            <div class="card product-card" onclick="switchPage('page-detail-cosm')">
                 <img src="https://sc02.alicdn.com/kf/Af5583d30a6864c509eea1509675e72d7T.png" class="product-img">
                 <span class="cat-tag">化妆品包材</span>
                 <div class="prod-name">高端美容包材套件</div>
@@ -815,9 +935,10 @@
                 <div class="tag-row">
                     <span class="tag-pill">光学级表面</span><span class="tag-pill">电镀工艺</span><span class="tag-pill">厚壁亚克力</span><span class="tag-pill">烫金</span>
                 </div>
+                <div class="card-arrow">查看详情 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
             </div>
 
-            <div class="card product-card">
+            <div class="card product-card" onclick="switchPage('page-detail-conn')">
                 <img src="https://sc02.alicdn.com/kf/Ad14a44e7410548719a0ac0fa3e559d729.png" class="product-img">
                 <span class="cat-tag">精密连接端子</span>
                 <div class="prod-name">新能源精密连接器</div>
@@ -825,9 +946,10 @@
                 <div class="tag-row">
                     <span class="tag-pill">UL94 V-0</span><span class="tag-pill">PPS/PEI</span><span class="tag-pill">高尺寸稳定</span><span class="tag-pill">航空级</span>
                 </div>
+                <div class="card-arrow">查看详情 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
             </div>
 
-            <div class="card product-card">
+            <div class="card product-card" onclick="switchPage('page-detail-light')">
                 <img src="https://sc02.alicdn.com/kf/A64f12c14b11e423db1ea689d21662b6fD.png" class="product-img">
                 <span class="cat-tag">灯具光学配件</span>
                 <div class="prod-name">精密光学透镜与灯罩</div>
@@ -835,7 +957,304 @@
                 <div class="tag-row">
                     <span class="tag-pill">高透光率</span><span class="tag-pill">精密配光</span><span class="tag-pill">微结构</span><span class="tag-pill">光学PC</span>
                 </div>
+                <div class="card-arrow">查看详情 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
             </div>
+        </section>
+
+        <!-- Detail: 汽车配件 -->
+        <section id="page-detail-auto">
+            <div class="back-btn" onclick="switchPage('page-products')">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                返回产品展厅
+            </div>
+            <div class="detail-hero">
+                <img src="https://sc02.alicdn.com/kf/A49fde94374b14cc6bbb00e92e3a69a482.png" alt="汽车配件">
+                <div class="detail-hero-overlay">
+                    <div class="detail-cat">汽车配件</div>
+                    <div class="detail-title">汽车中控与内饰件</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">产品概述</div>
+                <p class="prod-desc" style="margin:0;line-height:1.8;">专注汽车中控面板、内饰功能件、精密杯托等高精度零件的模具开发与注塑成型。选材严格遵循车规级标准（IATF16949），满足高耐候、低VOC、抗紫外线要求，适配多款主流车型。</p>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">核心技术指标</div>
+                <table class="spec-table">
+                    <tr><td>质量认证</td><td>IATF16949 汽车质量体系</td></tr>
+                    <tr><td>加工精度</td><td>±0.005mm，CMM三坐标全检</td></tr>
+                    <tr><td>模具寿命</td><td>50~100万模次</td></tr>
+                    <tr><td>常用材料</td><td>ABS、PC/ABS、PP-GF、PA66+GF</td></tr>
+                    <tr><td>表面处理</td><td>皮纹、高光、丝印、镭雕</td></tr>
+                    <tr><td>VOC要求</td><td>满足整车厂低挥发性有机物标准</td></tr>
+                    <tr><td>耐候性</td><td>耐高温、抗UV老化、耐磨擦</td></tr>
+                    <tr><td>交期</td><td>模具20-35天 / 量产7-15天</td></tr>
+                </table>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:12px;">典型产品 · 应用场景</div>
+                <div class="scene-grid">
+                    <div class="scene-item">
+                        <span class="si-icon">🎛️</span>
+                        <div class="si-name">中控面板</div>
+                        <div class="si-desc">按键触控面板、仪表台装饰条</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🪑</span>
+                        <div class="si-name">内饰功能件</div>
+                        <div class="si-desc">门板卡扣、A/B/C柱护板</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">☕</span>
+                        <div class="si-name">精密杯托</div>
+                        <div class="si-desc">中央扶手杯托、储物格盖板</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🔧</span>
+                        <div class="si-name">功能结构件</div>
+                        <div class="si-desc">卡扣、格栅、通风百叶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">工艺亮点</div>
+                <div class="highlight-row">
+                    <span class="highlight-pill">IATF16949</span>
+                    <span class="highlight-pill">低VOC</span>
+                    <span class="highlight-pill">高耐候</span>
+                    <span class="highlight-pill">抗UV</span>
+                    <span class="highlight-pill">CMM全检</span>
+                    <span class="highlight-pill">皮纹/高光</span>
+                </div>
+            </div>
+
+            <a href="tel:18260508906" class="btn-primary" style="text-decoration:none;">📞 咨询报价 · 18260508906</a>
+        </section>
+
+        <!-- Detail: 化妆品包材 -->
+        <section id="page-detail-cosm">
+            <div class="back-btn" onclick="switchPage('page-products')">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                返回产品展厅
+            </div>
+            <div class="detail-hero">
+                <img src="https://sc02.alicdn.com/kf/Af5583d30a6864c509eea1509675e72d7T.png" alt="化妆品包材">
+                <div class="detail-hero-overlay">
+                    <div class="detail-cat">化妆品包材</div>
+                    <div class="detail-title">高端美容包材套件</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">产品概述</div>
+                <p class="prod-desc" style="margin:0;line-height:1.8;">厚壁亚克力膏霜瓶、精油滴管套件、复杂结构泵头一体化开发。外观品质达到光学级无瑕标准，支持高端电镀、烫金、丝印等二次加工工艺，满足高端美妆品牌的精致包装需求。</p>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">核心技术指标</div>
+                <table class="spec-table">
+                    <tr><td>外观标准</td><td>光学级无瑕，0缺陷出厂</td></tr>
+                    <tr><td>常用材料</td><td>PMMA（亚克力）、AS、ABS、PP</td></tr>
+                    <tr><td>壁厚范围</td><td>2.0~8.0mm 厚壁成型</td></tr>
+                    <tr><td>表面工艺</td><td>高光镜面 / 电镀 / 烫金 / UV涂层</td></tr>
+                    <tr><td>结构复杂度</td><td>多腔/多滑块/斜顶精密模具</td></tr>
+                    <tr><td>加工精度</td><td>±0.005mm，二次元影像全检</td></tr>
+                    <tr><td>容量规格</td><td>15ml ~ 200ml 定制开发</td></tr>
+                    <tr><td>交期</td><td>模具25-40天 / 量产10-20天</td></tr>
+                </table>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:12px;">典型产品 · 应用场景</div>
+                <div class="scene-grid">
+                    <div class="scene-item">
+                        <span class="si-icon">🏺</span>
+                        <div class="si-name">膏霜瓶</div>
+                        <div class="si-desc">厚壁亚克力，镜面光泽</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">💧</span>
+                        <div class="si-name">精油滴管</div>
+                        <div class="si-desc">精密胶管套件，精准定量</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🧴</span>
+                        <div class="si-name">乳液泵头</div>
+                        <div class="si-desc">复杂多件组合结构</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">✨</span>
+                        <div class="si-name">口红管/粉盒</div>
+                        <div class="si-desc">电镀/烫金高端定制</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">工艺亮点</div>
+                <div class="highlight-row">
+                    <span class="highlight-pill">光学级表面</span>
+                    <span class="highlight-pill">电镀工艺</span>
+                    <span class="highlight-pill">厚壁亚克力</span>
+                    <span class="highlight-pill">烫金</span>
+                    <span class="highlight-pill">UV涂层</span>
+                    <span class="highlight-pill">镜面高光</span>
+                </div>
+            </div>
+
+            <a href="tel:18260508906" class="btn-primary" style="text-decoration:none;">📞 咨询报价 · 18260508906</a>
+        </section>
+
+        <!-- Detail: 精密连接端子 -->
+        <section id="page-detail-conn">
+            <div class="back-btn" onclick="switchPage('page-products')">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                返回产品展厅
+            </div>
+            <div class="detail-hero">
+                <img src="https://sc02.alicdn.com/kf/Ad14a44e7410548719a0ac0fa3e559d729.png" alt="精密连接端子">
+                <div class="detail-hero-overlay">
+                    <div class="detail-cat">精密连接端子</div>
+                    <div class="detail-title">新能源精密连接器</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">产品概述</div>
+                <p class="prod-desc" style="margin:0;line-height:1.8;">专注新能源高压线束壳体、航空插头、精密电子连接器的模具开发与注塑成型。采用PPS/PEI高性能工程塑料，满足UL94 V-0阻燃等级及高尺寸稳定性要求，广泛应用于新能源汽车、航空电子领域。</p>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">核心技术指标</div>
+                <table class="spec-table">
+                    <tr><td>阻燃等级</td><td>UL94 V-0（最高阻燃级别）</td></tr>
+                    <tr><td>核心材料</td><td>PPS、PEI、PEEK、LCP</td></tr>
+                    <tr><td>尺寸精度</td><td>±0.005mm，CPK≥1.67</td></tr>
+                    <tr><td>耐温等级</td><td>长期使用温度 180~260°C</td></tr>
+                    <tr><td>电气性能</td><td>高绝缘、低介电损耗</td></tr>
+                    <tr><td>模具类型</td><td>精密多腔、嵌件注塑</td></tr>
+                    <tr><td>检测方式</td><td>三坐标CMM + 二次元全检</td></tr>
+                    <tr><td>认证标准</td><td>ISO9001 / UL认证体系</td></tr>
+                </table>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:12px;">典型产品 · 应用场景</div>
+                <div class="scene-grid">
+                    <div class="scene-item">
+                        <span class="si-icon">⚡</span>
+                        <div class="si-name">高压线束壳体</div>
+                        <div class="si-desc">新能源汽车动力线束</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">✈️</span>
+                        <div class="si-name">航空插头</div>
+                        <div class="si-desc">航空级精密连接组件</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🔌</span>
+                        <div class="si-name">电子连接器</div>
+                        <div class="si-desc">精密多极连接器外壳</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🔋</span>
+                        <div class="si-name">电池模组件</div>
+                        <div class="si-desc">储能/动力电池绝缘件</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">工艺亮点</div>
+                <div class="highlight-row">
+                    <span class="highlight-pill">UL94 V-0</span>
+                    <span class="highlight-pill">PPS/PEI</span>
+                    <span class="highlight-pill">高尺寸稳定</span>
+                    <span class="highlight-pill">航空级</span>
+                    <span class="highlight-pill">嵌件注塑</span>
+                    <span class="highlight-pill">CPK≥1.67</span>
+                </div>
+            </div>
+
+            <a href="tel:18260508906" class="btn-primary" style="text-decoration:none;">📞 咨询报价 · 18260508906</a>
+        </section>
+
+        <!-- Detail: 灯具光学配件 -->
+        <section id="page-detail-light">
+            <div class="back-btn" onclick="switchPage('page-products')">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                返回产品展厅
+            </div>
+            <div class="detail-hero">
+                <img src="https://sc02.alicdn.com/kf/A64f12c14b11e423db1ea689d21662b6fD.png" alt="灯具光学配件">
+                <div class="detail-hero-overlay">
+                    <div class="detail-cat">灯具光学配件</div>
+                    <div class="detail-title">精密光学透镜与灯罩</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">产品概述</div>
+                <p class="prod-desc" style="margin:0;line-height:1.8;">LED灯管配件、光扩散PC灯罩、精密微结构透镜的专业开发与生产。采用光学级PC/PMMA材料，透光率≥92%，配光精度行业领先，广泛应用于商业照明、汽车灯具及精密光学仪器领域。</p>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">核心技术指标</div>
+                <table class="spec-table">
+                    <tr><td>透光率</td><td>≥92%（光学级PC/PMMA）</td></tr>
+                    <tr><td>核心材料</td><td>光学级PC、PMMA、COC</td></tr>
+                    <tr><td>表面精度</td><td>Ra≤0.025μm 光学镜面</td></tr>
+                    <tr><td>配光精度</td><td>微结构精度±0.005mm</td></tr>
+                    <tr><td>模具工艺</td><td>精密光学模具，镜面抛光</td></tr>
+                    <tr><td>产品类型</td><td>扩散板、菲涅尔透镜、TIR透镜</td></tr>
+                    <tr><td>耐温等级</td><td>-40°C ~ 120°C 长期稳定</td></tr>
+                    <tr><td>检测设备</td><td>光谱仪 + 二次元影像全检</td></tr>
+                </table>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:12px;">典型产品 · 应用场景</div>
+                <div class="scene-grid">
+                    <div class="scene-item">
+                        <span class="si-icon">💡</span>
+                        <div class="si-name">LED灯罩</div>
+                        <div class="si-desc">光扩散PC，均匀配光</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🔬</span>
+                        <div class="si-name">微结构透镜</div>
+                        <div class="si-desc">精密TIR/菲涅尔透镜</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🚗</span>
+                        <div class="si-name">汽车灯具件</div>
+                        <div class="si-desc">大灯配光镜、信号灯罩</div>
+                    </div>
+                    <div class="scene-item">
+                        <span class="si-icon">🏢</span>
+                        <div class="si-name">商业照明</div>
+                        <div class="si-desc">轨道灯、筒灯光学配件</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <div class="process-title" style="color:var(--cyan);margin-bottom:10px;">工艺亮点</div>
+                <div class="highlight-row">
+                    <span class="highlight-pill">高透光率≥92%</span>
+                    <span class="highlight-pill">精密配光</span>
+                    <span class="highlight-pill">微结构</span>
+                    <span class="highlight-pill">光学PC</span>
+                    <span class="highlight-pill">镜面抛光</span>
+                    <span class="highlight-pill">Ra≤0.025μm</span>
+                </div>
+            </div>
+
+            <a href="tel:18260508906" class="btn-primary" style="text-decoration:none;">📞 咨询报价 · 18260508906</a>
         </section>
 
         <!-- Section 4: STRENGTH -->
@@ -987,11 +1406,22 @@
             // Hide all sections
             document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
             // Show target section
-            document.getElementById(pageId).classList.add('active');
+            const target = document.getElementById(pageId);
+            if (!target) return;
+            target.classList.add('active');
+            // Scroll to top
+            window.scrollTo(0, 0);
             
             // Update nav state
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            const navId = 'nav-' + pageId.split('-')[1];
+            // Detail pages map to products nav
+            const detailPages = ['page-detail-auto','page-detail-cosm','page-detail-conn','page-detail-light'];
+            let navId;
+            if (detailPages.includes(pageId)) {
+                navId = 'nav-products';
+            } else {
+                navId = 'nav-' + pageId.split('-')[1];
+            }
             if (document.getElementById(navId)) {
                 document.getElementById(navId).classList.add('active');
             }
